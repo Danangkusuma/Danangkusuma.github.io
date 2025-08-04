@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+    <link href="./style.min.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="bg-white shadow top-0 z-50 fixed w-full">
+      <div class="md:flex md:justify-start md:items-center w-full">
+        <div class="flex justify-between items-center px-6 py-4">
+          <h1 class="text-xl font-bold">Portfolio</h1>
+          <button
+            id="burgerBtn"
+            class="md:hidden flex flex-col justify-center items-center gap-1 w-6 h-6"
+          >
+            <span
+              class="w-full h-0.5 bg-black transition duration-200 origin-center"
+            ></span>
+            <span
+              class="w-full h-0.5 bg-black transition duration-200 origin-center"
+            ></span>
+            <span
+              class="w-full h-0.5 bg-black transition duration-200 origin-center"
+            ></span>
+          </button>
+        </div>
+
+        <!-- desktop menu -->
+        <nav
+          class="hidden md:flex justify-center space-x-8 px-6 py-3 text-gray-700 font-medium text-base ml-28"
+        >
+          <a
+            href="#home"
+            class="hover:underline hover:decoration-gray-400 hover:decoration-2 font-semibold tracking-wide transition-all duration-200"
+            >Home</a
+          >
+          <a
+            href="#about"
+            class="hover:underline hover:decoration-gray-400 hover:decoration-2 font-semibold tracking-wide transition-all duration-200"
+            >Tentang Saya</a
+          >
+          <a
+            href="#projects"
+            class="hover:underline hover:decoration-gray-400 hover:decoration-2 font-semibold tracking-wide transition-all duration-200"
+            >Project</a
+          >
+          <a
+            href="#contact"
+            class="hover:underline hover:decoration-gray-400 hover:decoration-2 font-semibold tracking-wide transition-all duration-200"
+            >Contact</a
+          >
+        </nav>
+
+        <!-- Mobile Menu -->
+        <nav
+          id="mobileMenu"
+          class="absolute left-0 top-full w-full bg-white hidden flex-col px-6 py-4 space-y-4 shadow z-10 md:hidden"
+        >
+          <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium"
+            >Home</a
+          >
+          <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium"
+            >Tentang Saya</a
+          >
+          <a
+            href="#projects"
+            class="text-gray-700 hover:text-blue-600 font-medium"
+            >Project</a
+          >
+          <a
+            href="#contact"
+            class="text-gray-700 hover:text-blue-600 font-medium"
+            >Contact Me</a
+          >
+        </nav>
+      </div>
+    </header>
+    <!-- end header -->
+
+    <!-- section home -->
+    <section
+      id="home"
+      class="min-h-screen flex flex-col justify-center items-start px-8 bg-white text-gray-800"
+    >
+      <h1 class="text-4xl md:text-5xl font-bold tracking-wide mb-4">
+        Hi, I'm Danang
+      </h1>
+      <p class="text-lg md:text-xl max-w-xl mb-6">
+        Python enthusiast crafting document automation and user-friendly tools.
+        Methodical, detail-focused, and driven by clarity.
+      </p>
+      <div class="flex space-x-4">
+        <a
+          href="#projects"
+          class="bg-gray-800 text-white px-6 py-2 rounded hover:bg-gray-700 transition-all duration-200 ease-out"
+        >
+          Lihat Project
+        </a>
+        <a
+          href="#contact"
+          class="border border-gray-800 px-6 py-2 rounded text-gray-800 hover:bg-gray-100 transition-all duration-200 ease-out"
+        >
+          Hubungi Saya
+        </a>
+      </div>
+    </section>
+    <!-- end section home -->
+
+    <!-- section tentang saya -->
+    <section class="bg-gray-100 py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Tentang Saya</h2>
+        <p class="text-lg text-gray-600">
+          Saya adalah seorang pengembang yang senang mengeksplorasi dunia
+          scripting Python untuk automasi dokumen dan pembuatan GUI yang
+          efisien. Dengan pendekatan yang metodis dan perhatian tinggi terhadap
+          detail, saya selalu berusaha menghasilkan solusi yang praktis dan
+          terstruktur. Saat ini, saya juga sedang mendalami pengembangan web
+          menggunakan HTML, CSS, dan JavaScript untuk memperluas cakupan
+          keterampilan saya.
+        </p>
+      </div>
+    </section>
+    <!-- end section tentang saya -->
+
+    <!-- section project -->
+    <section class="bg-white py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">
+          Project Saya
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Proyek 1 -->
+          <div
+            class="bg-gray-100 p-6 rounded-lg shadow hover:shadow-lg transition"
+          >
+            <h3 class="text-xl font-semibold text-gray-700 mb-2">
+              Auto Formatter Script
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Skrip Python untuk otomatisasi format dokumen akademik sesuai
+              standar instansi. Termasuk pengaturan heading, margin, dan
+              referensi.
+            </p>
+            <a href="#" class="text-blue-600 hover:underline font-medium"
+              >Lihat di GitHub →</a
+            >
+          </div>
+
+          <!-- Proyek 2 -->
+          <div
+            class="bg-gray-100 p-6 rounded-lg shadow hover:shadow-lg transition"
+          >
+            <h3 class="text-xl font-semibold text-gray-700 mb-2">
+              GUI Dokumen Generator
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Antarmuka pengguna berbasis Python & Tkinter yang memungkinkan
+              pengguna membuat dokumen secara instan dengan input sederhana.
+            </p>
+            <a href="#" class="text-blue-600 hover:underline font-medium"
+              >Coba Aplikasinya →</a
+            >
+          </div>
+
+          <!-- Proyek 3 -->
+          <div
+            class="bg-gray-100 p-6 rounded-lg shadow hover:shadow-lg transition"
+          >
+            <h3 class="text-xl font-semibold text-gray-700 mb-2">
+              Website Portofolio
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Website statis menggunakan HTML, CSS, dan JavaScript untuk
+              menampilkan keahlian, project, dan kontak saya.
+            </p>
+            <a href="#" class="text-blue-600 hover:underline font-medium"
+              >Kunjungi Web →</a
+            >
+          </div>
+
+          <!-- Tambahkan proyek lain di sini -->
+        </div>
+      </div>
+    </section>
+    <!-- end section project -->
+    <!-- section skill -->
+    <section id="skills" class="bg-white py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Keahlian Saya</h2>
+        <p class="text-lg text-gray-600 mb-8">
+          Berikut beberapa bidang teknis dan pemrograman yang saya kuasai.
+        </p>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 text-left"
+        >
+          <div class="bg-gray-50 p-6 rounded shadow hover:shadow-md transition">
+            <h3 class="text-xl font-semibold text-blue-600 mb-2">JavaScript</h3>
+            <p class="text-gray-700 text-sm">
+              Membuat interaktivitas web, manipulasi DOM, dan integrasi API.
+            </p>
+          </div>
+          <div class="bg-gray-50 p-6 rounded shadow hover:shadow-md transition">
+            <h3 class="text-xl font-semibold text-green-600 mb-2">Python</h3>
+            <p class="text-gray-700 text-sm">
+              Otomasi dokumen, scripting GUI, dan analisis data sederhana.
+            </p>
+          </div>
+          <div class="bg-gray-50 p-6 rounded shadow hover:shadow-md transition">
+            <h3 class="text-xl font-semibold text-orange-600 mb-2">
+              HTML & CSS
+            </h3>
+            <p class="text-gray-700 text-sm">
+              Struktur halaman web dan styling responsif menggunakan Tailwind.
+            </p>
+          </div>
+          <div class="bg-gray-50 p-6 rounded shadow hover:shadow-md transition">
+            <h3 class="text-xl font-semibold text-purple-600 mb-2">
+              Git & GitHub
+            </h3>
+            <p class="text-gray-700 text-sm">
+              Workflow versioning, branch management, dan kolaborasi proyek.
+            </p>
+          </div>
+          <div class="bg-gray-50 p-6 rounded shadow hover:shadow-md transition">
+            <h3 class="text-xl font-semibold text-teal-600 mb-2">
+              Academic Formatting
+            </h3>
+            <p class="text-gray-700 text-sm">
+              Format dokumen sesuai standar akademik, termasuk struktur dan
+              layout.
+            </p>
+          </div>
+          <div class="bg-gray-50 p-6 rounded shadow hover:shadow-md transition">
+            <h3 class="text-xl font-semibold text-red-600 mb-2">
+              GUI Development
+            </h3>
+            <p class="text-gray-700 text-sm">
+              Mendesain antarmuka pengguna untuk aplikasi berbasis Python.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- end section skill -->
+    <!-- section certificate -->
+    <section id="certificates" class="bg-gray-50 py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Sertifikat</h2>
+        <p class="text-lg text-gray-600 mb-10">
+          Berikut beberapa sertifikat yang menunjukkan komitmen saya terhadap
+          pengembangan keterampilan teknis dan akademik.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+          <!-- Sertifikat 1 -->
+          <div class="relative group overflow-hidden rounded shadow-lg">
+            <img
+              src="sertif machine learning.jpg"
+              alt="JavaScript Certificate"
+              class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-300 ease-in-out"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition duration-300 ease-in-out flex items-center justify-center"
+            >
+              <span class="text-white text-lg font-semibold"
+                >Machine Learning - Dicoding</span
+              >
+            </div>
+          </div>
+
+          <!-- Sertifikat 2 -->
+          <div class="relative group overflow-hidden rounded shadow-lg">
+            <img
+              src="sertifikat-python.jpg"
+              alt="Python Certificate"
+              class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-300 ease-in-out"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition duration-300 ease-in-out flex items-center justify-center"
+            >
+              <span class="text-white text-lg font-semibold"
+                >Python for Automation - Coursera</span
+              >
+            </div>
+          </div>
+
+          <!-- Sertifikat 3 -->
+          <div class="relative group overflow-hidden rounded shadow-lg">
+            <img
+              src="sertifikat-git.jpg"
+              alt="Git Certificate"
+              class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-300 ease-in-out"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition duration-300 ease-in-out flex items-center justify-center"
+            >
+              <span class="text-white text-lg font-semibold"
+                >Git & GitHub Workflow - Udemy</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- end section certificate -->
+    <!-- section contact me -->
+    <section id="contact" class="bg-gray-50 py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Hubungi Saya</h2>
+        <p class="text-lg text-gray-600 mb-8">
+          Jika kamu tertarik bekerja sama, punya pertanyaan, atau sekadar ingin
+          menyapa—jangan ragu untuk menghubungi saya melalui formulir atau
+          kontak di bawah ini.
+        </p>
+
+        <form class="space-y-6 max-w-xl mx-auto text-left">
+          <div>
+            <label for="name" class="block text-gray-700 font-medium mb-1"
+              >Nama</label
+            >
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label for="email" class="block text-gray-700 font-medium mb-1"
+              >Email</label
+            >
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label for="message" class="block text-gray-700 font-medium mb-1"
+              >Pesan</label
+            >
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition duration-200 ease-in-out"
+          >
+            Kirim Pesan
+          </button>
+        </form>
+
+        <div class="mt-10 text-gray-600 text-sm">
+          Atau langsung email ke:
+          <a href="mailto:kamu@email.com" class="text-blue-600 hover:underline"
+            >danangkusuma215@email.com</a
+          >
+        </div>
+      </div>
+    </section>
+    <!-- end section contact me -->
+    <!-- footer -->
+    <footer class="mt-8 px-4 md:px-0">
+      <div
+        class="max-w-screen-xl mx-auto text-center text-sm text-gray-500 py-6"
+      >
+        &copy; 2025 Danang. Dibuat dengan Tailwind CSS.
+      </div>
+    </footer>
+
+    <!-- end footer -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
