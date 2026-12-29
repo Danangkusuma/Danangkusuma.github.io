@@ -745,6 +745,314 @@
       z-index: 2;
     }
 
+
+    /* === RESPONSIVE IMPROVEMENTS === */
+    html, body {
+      overflow-x: clip;
+    }
+    .hero h1 {
+      min-height: 1.2em;
+    }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mobile-menu-btn {
+      display: none;
+    }
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 10px 0 14px;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mobile-drawer.open {
+      display: flex;
+    }
+    .mobile-drawer a {
+      padding: 9px 10px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .mobile-drawer a:hover,
+    .mobile-drawer a:active {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .focus-grid,
+      .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero {
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 18px;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      section {
+        padding: 36px 0;
+      }
+      .hero h1 {
+        font-size: clamp(1.7rem, 7.5vw, 2.3rem);
+        min-height: 2.3em;
+      }
+      .hero p {
+        font-size: 0.93rem;
+        margin-bottom: 20px;
+      }
+      .catalog-card .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .focus-grid,
+      .contact-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+      .hero {
+        padding: 32px 0 28px;
+      }
+      .hero-actions {
+        width: 100%;
+      }
+      .hero-actions .btn {
+        flex: 1 1 100%;
+        justify-content: center;
+      }
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 3px;
+        padding: 10px 14px;
+      }
+      .sec-head {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+
+    /* === FLUID TYPOGRAPHY (ANDROID / TABLET / PC) === */
+    body {
+      font-size: clamp(0.9rem, 0.86rem + 0.18vw, 0.96rem);
+    }
+    .kicker {
+      font-size: clamp(0.68rem, 0.65rem + 0.12vw, 0.74rem);
+    }
+    .hero h1 {
+      font-size: clamp(1.72rem, 1.35rem + 2.2vw, 2.8rem);
+    }
+    .hero p {
+      font-size: clamp(0.9rem, 0.86rem + 0.22vw, 0.98rem);
+    }
+    .sec-head h2 {
+      font-size: clamp(0.98rem, 0.92rem + 0.25vw, 1.08rem);
+    }
+    .about-text {
+      font-size: clamp(0.88rem, 0.85rem + 0.18vw, 0.94rem);
+    }
+    .focus-title,
+    .catalog-card-title {
+      font-size: clamp(0.9rem, 0.87rem + 0.15vw, 0.98rem);
+    }
+    .focus-desc,
+    .catalog-card-desc,
+    .tl-sub {
+      font-size: clamp(0.82rem, 0.8rem + 0.12vw, 0.88rem);
+    }
+    .spec-row,
+    .tl-row {
+      font-size: clamp(0.82rem, 0.8rem + 0.14vw, 0.9rem);
+    }
+    .contact-value {
+      font-size: clamp(0.82rem, 0.8rem + 0.12vw, 0.86rem);
+    }
+    .stack-tag {
+      font-size: clamp(0.71rem, 0.69rem + 0.1vw, 0.76rem);
+    }
+
+    @media (max-width: 860px) {
+      .container {
+        padding: 0 22px;
+      }
+      .hero h1 {
+        min-height: 1.25em;
+      }
+    }
+    @media (max-width: 480px) {
+      .btn {
+        font-size: 0.84rem;
+        padding: 9px 14px;
+      }
+      .brand {
+        font-size: 0.82rem;
+      }
+      .footer-inner {
+        font-size: 0.78rem;
+      }
+    }
+
+    /* === MINIMALIST BACK TO TOP BUTTON === */
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      opacity: 0;
+      transform: translateY(10px) scale(0.95);
+      pointer-events: none;
+      transition:
+        opacity 0.24s ease,
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.16s ease,
+        background-color 0.16s ease;
+    }
+    [data-theme="dark"] .back-to-top {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .back-to-top.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .back-to-top:hover {
+      border-color: var(--text);
+      background: var(--surface-alt);
+    }
+    .back-to-top:active {
+      transform: scale(0.94);
+    }
+    .back-to-top svg {
+      width: 16px;
+      height: 16px;
+    }
+    @media (max-width: 480px) {
+      .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 36px;
+        height: 36px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .back-to-top {
+        transition: opacity 0.15s ease;
+        transform: none;
+      }
+    }
+
+
+    /* === SMOOTH NAV ANIMATIONS === */
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.18s ease;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--text);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Override mobile drawer agar meluncur halus, bukan tiba-tiba muncul */
+    .mobile-drawer {
+      display: flex !important;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 0;
+      opacity: 0;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      border-top: 1px solid transparent !important;
+      overflow: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition:
+        max-height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.28s ease,
+        border-color 0.24s ease;
+    }
+    .mobile-drawer.open {
+      max-height: 360px;
+      opacity: 1;
+      padding-top: 10px !important;
+      padding-bottom: 14px !important;
+      border-top-color: var(--border) !important;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .mobile-drawer a {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition:
+        opacity 0.22s ease,
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.15s ease,
+        color 0.15s ease;
+    }
+    .mobile-drawer.open a {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .mobile-drawer.open a:nth-child(1) { transition-delay: 0.03s; }
+    .mobile-drawer.open a:nth-child(2) { transition-delay: 0.06s; }
+    .mobile-drawer.open a:nth-child(3) { transition-delay: 0.09s; }
+    .mobile-drawer.open a:nth-child(4) { transition-delay: 0.12s; }
+    .mobile-drawer.open a:nth-child(5) { transition-delay: 0.15s; }
+    .mobile-drawer.open a:nth-child(6) { transition-delay: 0.18s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-links a::after,
+      .mobile-drawer,
+      .mobile-drawer a {
+        transition: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -753,7 +1061,7 @@
     <div class="container nav-inner">
       <a class="brand" href="#">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span>danangkusuma / lab</span>
+        <span>danangkusuma</span>
       </a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="Navigasi utama">
@@ -763,17 +1071,35 @@
           <a href="#latar">Latar</a>
           <a href="#kontak">Kontak</a>
         </nav>
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti tema" title="Ubah ke mode gelap">
-          <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-        </button>
+        <div class="nav-controls">
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti tema" title="Ubah ke mode gelap">
+            <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+          <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileDrawer">
+            <svg id="iconMenu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+            <svg id="iconClose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="display:none;">
+              <path d="M6 6l12 12M18 6L6 18"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
+    <nav id="mobileDrawer" class="container mobile-drawer" aria-label="Navigasi mobile">
+      <a href="#tentang">01 · Tentang</a>
+      <a href="#fokus">02 · Fokus Teknis</a>
+      <a href="#karya">03 · Katalog &amp; Karya</a>
+      <a href="#latar">04 · Latar Belakang</a>
+      <a href="#stack">05 · Teknologi</a>
+      <a href="#kontak">06 · Kontak</a>
+    </nav>
   </header>
 
   <main class="container">
@@ -997,13 +1323,20 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2026 Danang Widi Kusuma · Semarang</span>
+      <span>© 2026 Danang Widi Kusuma</span>
       <div class="footer-links">
         <a href="https://github.com/danangkusuma" target="_blank" rel="noopener noreferrer">github.com/danangkusuma</a>
         <a href="mailto:danangkusuma219@gmail.com">email</a>
       </div>
     </div>
   </footer>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"></path>
+      <path d="M6 11l6-6 6 6"></path>
+    </svg>
+  </button>
 
   <script>
     const root = document.documentElement;
@@ -1154,6 +1487,56 @@
       revealEls.forEach((el) => io.observe(el));
     } else {
       revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+
+    // Menu navigasi mobile (ringan)
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const iconMenu = document.getElementById('iconMenu');
+    const iconClose = document.getElementById('iconClose');
+
+    function setMobileMenu(open) {
+      if (!mobileMenuBtn || !mobileDrawer) return;
+      mobileDrawer.classList.toggle('open', open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      if (iconMenu) iconMenu.style.display = open ? 'none' : 'block';
+      if (iconClose) iconClose.style.display = open ? 'block' : 'none';
+    }
+
+    if (mobileMenuBtn && mobileDrawer) {
+      mobileMenuBtn.addEventListener('click', () => {
+        setMobileMenu(!mobileDrawer.classList.contains('open'));
+      });
+      mobileDrawer.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => setMobileMenu(false));
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 720) setMobileMenu(false);
+      });
+    }
+
+
+    // Tombol kembali ke atas minimalis
+    const backToTopBtn = document.getElementById('backToTop');
+    if (backToTopBtn) {
+      let topTicking = false;
+      function toggleBackToTop() {
+        backToTopBtn.classList.toggle('show', window.scrollY > 280);
+        topTicking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!topTicking) {
+          requestAnimationFrame(toggleBackToTop);
+          topTicking = true;
+        }
+      }, { passive: true });
+      toggleBackToTop();
+
+      backToTopBtn.addEventListener('click', () => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
     }
 
   </script>
