@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danang Widi Kusuma — Engineering Lab &amp; Portfolio</title>
+  <meta name="description" content="Profil teknis dan karya pilihan Danang Widi Kusuma: aplikasi web ringan, utilitas Android native Java, dan prototipe perangkat keras." />
+  <meta property="og:title" content="Danang Widi Kusuma — Engineering Lab" />
+  <meta property="og:description" content="Mahasiswa Teknik Informatika (USM Semarang) yang membangun aplikasi web lokal, utilitas Android, dan prototipe ESP32-S3." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' text-anchor='middle' fill='%23fafafa'%3EDK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-alt: #f4f4f5;
+      --text: #09090b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #09090b;
+      --accent-text: #fafafa;
+      --live: #15803d;
+      --wire: rgba(9, 9, 11, 0.22);
+      --wire-strong: rgba(9, 9, 11, 0.6);
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-alt: #18181b;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --border: #27272a;
+      --accent: #fafafa;
+      --accent-text: #09090b;
+      --live: #4ade80;
+      --wire: rgba(250, 250, 250, 0.18);
+      --wire-strong: rgba(250, 250, 250, 0.55);
+    }
+
+    html.theme-anim,
+    html.theme-anim *,
+    html.theme-anim *::before,
+    html.theme-anim *::after {
+      transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease !important;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* === HEADER === */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 250, 250, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="dark"] header {
+      background: rgba(9, 9, 11, 0.88);
+    }
+    .nav-inner {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--text);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover {
+      color: var(--text);
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn:hover {
+      border-color: var(--muted);
+    }
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* === HERO + CSS 3D WIREFRAME === */
+    .hero {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      align-items: center;
+      gap: 40px;
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    /* CSS 3D Scene (Hanya di Hero) */
+    .stage-3d {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 220px;
+      perspective: 760px;
+      user-select: none;
+    }
+    .cube-wrap {
+      width: 124px;
+      height: 124px;
+      transform-style: preserve-3d;
+      transform: rotateX(-24deg) rotateY(32deg);
+      transition: transform 0.18s ease-out;
+    }
+    .cube {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      animation: spinCube 22s linear infinite;
+    }
+    .stage-3d:hover .cube {
+      animation-play-state: paused;
+    }
+    .face {
+      position: absolute;
+      width: 124px;
+      height: 124px;
+      border: 1px solid var(--wire-strong);
+      background: var(--surface);
+      opacity: 0.32;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+    }
+    .face::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px dashed var(--wire);
+    }
+    .f-front  { transform: translateZ(62px); }
+    .f-back   { transform: rotateY(180deg) translateZ(62px); }
+    .f-right  { transform: rotateY(90deg) translateZ(62px); }
+    .f-left   { transform: rotateY(-90deg) translateZ(62px); }
+    .f-top    { transform: rotateX(90deg) translateZ(62px); }
+    .f-bottom { transform: rotateX(-90deg) translateZ(62px); }
+
+    .core-cube {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      transform-style: preserve-3d;
+      animation: spinCore 12s linear infinite reverse;
+    }
+    .core-face {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--text);
+      background: var(--surface-alt);
+      opacity: 0.7;
+    }
+    .cf-front  { transform: translateZ(22px); }
+    .cf-back   { transform: rotateY(180deg) translateZ(22px); }
+    .cf-right  { transform: rotateY(90deg) translateZ(22px); }
+    .cf-left   { transform: rotateY(-90deg) translateZ(22px); }
+    .cf-top    { transform: rotateX(90deg) translateZ(22px); }
+    .cf-bottom { transform: rotateX(-90deg) translateZ(22px); }
+
+    @keyframes spinCube {
+      0%   { transform: rotateX(0deg) rotateY(0deg); }
+      100% { transform: rotateX(360deg) rotateY(360deg); }
+    }
+    @keyframes spinCore {
+      0%   { transform: rotateX(0deg) rotateY(0deg); }
+      100% { transform: rotateX(360deg) rotateY(-360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cube, .core-cube { animation: none; }
+    }
+
+    /* === SECTIONS === */
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .sec-head h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .sec-head span,
+    .sec-head a {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .sec-head a:hover {
+      color: var(--text);
+    }
+
+    /* === PROJECT INDEX LIST === */
+    .project-list {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .project-row {
+      display: grid;
+      grid-template-columns: 185px 1fr auto;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-row:last-child {
+      border-bottom: none;
+    }
+    .project-row:hover {
+      background: var(--surface-alt);
+    }
+    .proj-name {
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .proj-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--live);
+      flex-shrink: 0;
+    }
+    .proj-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .proj-links {
+      display: flex;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+    .proj-links a {
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--bg);
+    }
+    .proj-links a:hover {
+      border-color: var(--text);
+    }
+
+    .catalog-callout {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .catalog-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+    }
+    .catalog-link:hover {
+      border-color: var(--text);
+    }
+
+    /* === TIMELINE === */
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+    .tl-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+    .tl-year {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+    .tl-title {
+      font-weight: 600;
+    }
+    .tl-sub {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* === STACK LINE === */
+    .stack-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stack-tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    /* === FOOTER === */
+    footer {
+      padding: 28px 0 40px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 44px 0 36px;
+        gap: 24px;
+      }
+      .stage-3d {
+        height: 170px;
+        order: -1;
+      }
+      .cube-wrap, .face {
+        width: 96px;
+        height: 96px;
+      }
+      .f-front  { transform: translateZ(48px); }
+      .f-back   { transform: rotateY(180deg) translateZ(48px); }
+      .f-right  { transform: rotateY(90deg) translateZ(48px); }
+      .f-left   { transform: rotateY(-90deg) translateZ(48px); }
+      .f-top    { transform: rotateX(90deg) translateZ(48px); }
+      .f-bottom { transform: rotateX(-90deg) translateZ(48px); }
+      .project-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .tl-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>danangkusuma / lab</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="#karya">Karya</a>
+          <a href="#latar">Latar</a>
+          <a href="#stack">Stack</a>
+          <a href="https://github.com/danangkusuma" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti tema" title="Ubah ke mode gelap">
+          <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO (Satu-satunya area animasi CSS 3D) -->
+    <section class="hero" id="awal">
+      <div>
+        <div class="kicker">Semarang, Indonesia · Informatics Student</div>
+        <h1>Danang Widi Kusuma</h1>
+        <p>
+          Mahasiswa Teknik Informatika di Universitas Semarang yang membangun aplikasi web ringan,
+          utilitas Android native Java, dan prototipe perangkat keras berbasis ESP32-S3. Fokus pada
+          alat praktis yang berjalan lokal, cepat, dan tanpa basa-basi.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#karya">Lihat Karya Pilihan</a>
+          <a class="btn" href="https://github.com/danangkusuma" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <div class="stage-3d" id="stage3d" aria-hidden="true">
+        <div class="cube-wrap" id="cubeWrap">
+          <div class="cube">
+            <div class="face f-front"></div>
+            <div class="face f-back"></div>
+            <div class="face f-right"></div>
+            <div class="face f-left"></div>
+            <div class="face f-top"></div>
+            <div class="face f-bottom"></div>
+            <div class="core-cube">
+              <div class="core-face cf-front"></div>
+              <div class="core-face cf-back"></div>
+              <div class="core-face cf-right"></div>
+              <div class="core-face cf-left"></div>
+              <div class="core-face cf-top"></div>
+              <div class="core-face cf-bottom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KARYA PILIHAN -->
+    <section id="karya">
+      <div class="sec-head">
+        <h2>Karya Pilihan</h2>
+        <span>4 SELECTED</span>
+      </div>
+      <div class="project-list">
+        <div class="project-row">
+          <div>
+            <div class="proj-name"><span class="status-dot" aria-hidden="true"></span>BoothLokal</div>
+            <div class="proj-meta">WEB · LOCAL / 300 DPI</div>
+          </div>
+          <div class="proj-desc">Photobooth browser 100% lokal dengan Canvas, Web Audio API, dan 3 template koran auto B&amp;W.</div>
+          <div class="proj-links">
+            <a href="https://danangkusuma.github.io/boothlokal/">Buka</a>
+            <a href="https://github.com/danangkusuma/boothlokal" target="_blank" rel="noopener noreferrer">Repo</a>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <div>
+            <div class="proj-name"><span class="status-dot" aria-hidden="true"></span>WebsitePerpustakaan</div>
+            <div class="proj-meta">WEB · CODEIGNITER 4</div>
+          </div>
+          <div class="proj-desc">Sistem manajemen perpustakaan dengan auto-fill ISBN API, Tailwind CSS, dan database TiDB Cloud.</div>
+          <div class="proj-links">
+            <a href="https://webperpustakaan.onrender.com" target="_blank" rel="noopener noreferrer">Demo</a>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <div>
+            <div class="proj-name"><span class="status-dot" aria-hidden="true"></span>FreeTools</div>
+            <div class="proj-meta">WEB · UTILITIES</div>
+          </div>
+          <div class="proj-desc">Kumpulan utilitas web harian yang ringan dan dapat digunakan langsung tanpa akun.</div>
+          <div class="proj-links">
+            <a href="https://danangkusuma.my.id" target="_blank" rel="noopener noreferrer">Buka</a>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <div>
+            <div class="proj-name"><span class="status-dot" aria-hidden="true"></span>KunciOTP</div>
+            <div class="proj-meta">ANDROID · JAVA NATIVE</div>
+          </div>
+          <div class="proj-desc">Authenticator TOTP 2FA offline dengan proteksi PIN 6 digit, sidik jari, dan pemindai kode QR.</div>
+          <div class="proj-links">
+            <a href="https://github.com/danangkusuma" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-callout">
+        <a class="catalog-link" href="https://github.com/danangkusuma?tab=repositories" target="_blank" rel="noopener noreferrer">Semua repository &amp; indeks produk →</a>
+      </div>
+    </section>
+
+    <!-- LATAR BELAKANG -->
+    <section id="latar">
+      <div class="sec-head">
+        <h2>Latar Belakang</h2>
+        <span>TIMELINE</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-year">2025 — Kini</div>
+          <div>
+            <div class="tl-title">S1 Teknik Informatika · Universitas Semarang (USM)</div>
+            <div class="tl-sub">Program kelas sore, fokus pengembangan perangkat lunak, jaringan, dan sistem tertanam.</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2023</div>
+          <div>
+            <div class="tl-title">PKL Teknisi · Diskominfo</div>
+            <div class="tl-sub">Praktik kerja lapangan dukungan teknis komputer dan jaringan.</div>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2020 — 2023</div>
+          <div>
+            <div class="tl-title">SMK · Teknik Komputer dan Jaringan (TKJ)</div>
+            <div class="tl-sub">Dasar perangkat keras, perakitan, jaringan komputer, dan administrasi sistem.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack" style="border-bottom:none; padding-bottom:24px;">
+      <div class="sec-head">
+        <h2>Teknologi &amp; Lingkungan</h2>
+        <span>STACK</span>
+      </div>
+      <div class="stack-tags">
+        <span class="stack-tag">HTML / CSS / JS</span>
+        <span class="stack-tag">Java (Android)</span>
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">PHP / CodeIgniter 4</span>
+        <span class="stack-tag">ESP32-S3</span>
+        <span class="stack-tag">Ubuntu Linux</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Danang Widi Kusuma · Semarang</span>
+      <div class="footer-links">
+        <a href="https://github.com/danangkusuma" target="_blank" rel="noopener noreferrer">github.com/danangkusuma</a>
+        <a href="mailto:danangkusuma219@gmail.com">email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const iconMoon = document.getElementById('iconMoon');
+    const iconSun = document.getElementById('iconSun');
+    let animTimer = null;
+
+    function syncThemeIcons() {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      iconMoon.style.display = dark ? 'none' : 'block';
+      iconSun.style.display = dark ? 'block' : 'none';
+      themeToggle.setAttribute('title', dark ? 'Ubah ke mode terang' : 'Ubah ke mode gelap');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      root.classList.add('theme-anim');
+      void root.offsetWidth;
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+      syncThemeIcons();
+      clearTimeout(animTimer);
+      animTimer = setTimeout(() => root.classList.remove('theme-anim'), 360);
+    });
+
+    // Interaksi tilt halus hanya pada objek CSS 3D di hero
+    const stage3d = document.getElementById('stage3d');
+    const cubeWrap = document.getElementById('cubeWrap');
+    if (stage3d && cubeWrap && window.matchMedia('(pointer: fine)').matches) {
+      stage3d.addEventListener('mousemove', (e) => {
+        const rect = stage3d.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        cubeWrap.style.transform = `rotateX(${-24 - ny * 26}deg) rotateY(${32 + nx * 36}deg)`;
+      });
+      stage3d.addEventListener('mouseleave', () => {
+        cubeWrap.style.transform = 'rotateX(-24deg) rotateY(32deg)';
+      });
+    }
+  </script>
+</body>
+</html>
