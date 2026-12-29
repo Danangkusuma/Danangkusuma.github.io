@@ -505,9 +505,250 @@
         display: none;
       }
     }
+
+    /* === SUBTLE TYPEWRITER CURSOR === */
+    .typed-cursor {
+      display: inline-block;
+      width: 6px;
+      height: 0.9em;
+      margin-left: 3px;
+      vertical-align: -1px;
+      background: var(--text);
+      opacity: 0.85;
+      animation: blinkCursor 1s steps(2, start) infinite;
+    }
+    @keyframes blinkCursor {
+      to { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .typed-cursor { animation: none; }
+    }
+
+
+    .typed-cursor.name-cursor {
+      width: 3px;
+      height: 0.86em;
+      margin-left: 5px;
+      vertical-align: -0.06em;
+    }
+    .catalog-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 22px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .catalog-card:hover {
+      background: var(--surface-alt);
+    }
+    .catalog-card-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+    .catalog-card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 520px;
+    }
+    @media (max-width: 720px) {
+      .catalog-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+
+    /* === READING PROGRESS BAR === */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--text);
+      transform: scaleX(0);
+      transform-origin: left;
+      z-index: 40;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    /* === SECTION HIERARCHY & NUMBERING === */
+    .sec-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* === ABOUT / TENTANG === */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .about-text {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .about-text p + p {
+      margin-top: 12px;
+    }
+    .spec-table {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .spec-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      padding-top: 1px;
+    }
+    .spec-val {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* === FOKUS TEKNIS === */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .focus-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 18px 16px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .focus-card:hover {
+      border-color: var(--muted);
+      transform: translateY(-2px);
+    }
+    .focus-code {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .focus-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .focus-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* === KONTAK === */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .contact-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .contact-item:hover {
+      border-color: var(--text);
+      background: var(--surface-alt);
+    }
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .contact-value {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* === LIGHTWEIGHT SCROLL REVEAL === */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .focus-card:hover {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .about-grid,
+      .focus-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    /* === DIRECTIONAL THEME WIPE (VIEW TRANSITIONS API) === */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+    ::view-transition-new(root) {
+      z-index: 2;
+    }
+
   </style>
 </head>
 <body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
   <header>
     <div class="container nav-inner">
       <a class="brand" href="#">
@@ -516,10 +757,11 @@
       </a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="Navigasi utama">
-          <a href="#karya">Karya</a>
+          <a href="#tentang">Tentang</a>
+          <a href="#fokus">Fokus</a>
+          <a href="#karya">Katalog</a>
           <a href="#latar">Latar</a>
-          <a href="#stack">Stack</a>
-          <a href="https://github.com/danangkusuma" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#kontak">Kontak</a>
         </nav>
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti tema" title="Ubah ke mode gelap">
           <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -539,11 +781,11 @@
     <section class="hero" id="awal">
       <div>
         <div class="kicker">Semarang, Indonesia · Informatics Student</div>
-        <h1>Danang Widi Kusuma</h1>
+        <h1><span id="typedName">Danang Widi Kusuma</span><span class="typed-cursor name-cursor" aria-hidden="true"></span></h1>
         <p>
           Mahasiswa Teknik Informatika di Universitas Semarang yang membangun aplikasi web ringan,
           utilitas Android native Java, dan prototipe perangkat keras berbasis ESP32-S3. Fokus pada
-          alat praktis yang berjalan lokal, cepat, dan tanpa basa-basi.
+          alat praktis yang berjalan lokal, cepat, minimalis, dan ringan.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#karya">Lihat Karya Pilihan</a>
@@ -573,68 +815,113 @@
       </div>
     </section>
 
-    <!-- KARYA PILIHAN -->
-    <section id="karya">
+            <!-- 01. TENTANG -->
+    <section id="tentang" class="reveal">
       <div class="sec-head">
-        <h2>Karya Pilihan</h2>
-        <span>4 SELECTED</span>
+        <div class="sec-title-group">
+          <span class="sec-num">01</span>
+          <h2>Tentang</h2>
+        </div>
+        <span>ABOUT</span>
       </div>
-      <div class="project-list">
-        <div class="project-row">
-          <div>
-            <div class="proj-name"><span class="status-dot" aria-hidden="true"></span>BoothLokal</div>
-            <div class="proj-meta">WEB · LOCAL / 300 DPI</div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Saya mahasiswa semester 3 S1 Teknik Informatika di Universitas Semarang (USM)
+            dengan latar belakang SMK Teknik Komputer dan Jaringan (TKJ).
+          </p>
+          <p>
+            Sehari-hari membangun aplikasi web statis tanpa framework berat, utilitas Android
+            berbasis Java native, serta bereksperimen dengan perangkat keras ESP32-S3 dan
+            lingkungan kerja Ubuntu Linux.
+          </p>
+        </div>
+        <div class="spec-table">
+          <div class="spec-row">
+            <span class="spec-key">BASIS</span>
+            <span class="spec-val">Semarang, Indonesia</span>
           </div>
-          <div class="proj-desc">Photobooth browser 100% lokal dengan Canvas, Web Audio API, dan 3 template koran auto B&amp;W.</div>
-          <div class="proj-links">
-            <a href="https://danangkusuma.github.io/boothlokal/">Buka</a>
-            <a href="https://github.com/danangkusuma/boothlokal" target="_blank" rel="noopener noreferrer">Repo</a>
+          <div class="spec-row">
+            <span class="spec-key">STUDI</span>
+            <span class="spec-val">S1 Teknik Informatika (USM)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">FOKUS</span>
+            <span class="spec-val">Web Lokal, Android, Embedded</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">SISTEM</span>
+            <span class="spec-val">Ubuntu Linux · Zsh</span>
           </div>
         </div>
-
-        <div class="project-row">
-          <div>
-            <div class="proj-name"><span class="status-dot" aria-hidden="true"></span>WebsitePerpustakaan</div>
-            <div class="proj-meta">WEB · CODEIGNITER 4</div>
-          </div>
-          <div class="proj-desc">Sistem manajemen perpustakaan dengan auto-fill ISBN API, Tailwind CSS, dan database TiDB Cloud.</div>
-          <div class="proj-links">
-            <a href="https://webperpustakaan.onrender.com" target="_blank" rel="noopener noreferrer">Demo</a>
-          </div>
-        </div>
-
-        <div class="project-row">
-          <div>
-            <div class="proj-name"><span class="status-dot" aria-hidden="true"></span>FreeTools</div>
-            <div class="proj-meta">WEB · UTILITIES</div>
-          </div>
-          <div class="proj-desc">Kumpulan utilitas web harian yang ringan dan dapat digunakan langsung tanpa akun.</div>
-          <div class="proj-links">
-            <a href="https://danangkusuma.my.id" target="_blank" rel="noopener noreferrer">Buka</a>
-          </div>
-        </div>
-
-        <div class="project-row">
-          <div>
-            <div class="proj-name"><span class="status-dot" aria-hidden="true"></span>KunciOTP</div>
-            <div class="proj-meta">ANDROID · JAVA NATIVE</div>
-          </div>
-          <div class="proj-desc">Authenticator TOTP 2FA offline dengan proteksi PIN 6 digit, sidik jari, dan pemindai kode QR.</div>
-          <div class="proj-links">
-            <a href="https://github.com/danangkusuma" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="catalog-callout">
-        <a class="catalog-link" href="https://github.com/danangkusuma?tab=repositories" target="_blank" rel="noopener noreferrer">Semua repository &amp; indeks produk →</a>
       </div>
     </section>
 
-    <!-- LATAR BELAKANG -->
-    <section id="latar">
+    <!-- 02. FOKUS TEKNIS -->
+    <section id="fokus" class="reveal">
       <div class="sec-head">
-        <h2>Latar Belakang</h2>
+        <div class="sec-title-group">
+          <span class="sec-num">02</span>
+          <h2>Fokus Teknis</h2>
+        </div>
+        <span>CAPABILITIES</span>
+      </div>
+      <div class="focus-grid">
+        <div class="focus-card">
+          <div class="focus-code">WEB · OFFLINE-FIRST</div>
+          <div class="focus-title">Aplikasi Web Ringan</div>
+          <div class="focus-desc">
+            HTML, CSS, dan Vanilla JS murni yang berjalan lokal di browser menggunakan Canvas API,
+            Web Audio API, dan minim ketergantungan eksternal.
+          </div>
+        </div>
+        <div class="focus-card">
+          <div class="focus-code">MOBILE · NATIVE</div>
+          <div class="focus-title">Utilitas Android Java</div>
+          <div class="focus-desc">
+            Pengembangan aplikasi utilitas Android lokal seperti authenticator offline, pembaca
+            dokumen, serta alat pencatatan tanpa proses berlebih.
+          </div>
+        </div>
+        <div class="focus-card">
+          <div class="focus-code">HARDWARE · NETWORK</div>
+          <div class="focus-title">Jaringan &amp; Embedded</div>
+          <div class="focus-desc">
+            Perakitan prototipe berbasis ESP32-S3, sensor RFID, konfigurasi jaringan dasar, dan
+            pemeliharaan perangkat keras komputer.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. KATALOG & KARYA -->
+    <section id="karya" class="reveal">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">03</span>
+          <h2>Katalog &amp; Karya</h2>
+        </div>
+        <span>FULL CATALOG</span>
+      </div>
+      <div class="catalog-card">
+        <div>
+          <div class="catalog-card-title">Indeks Produk &amp; Rilis Lengkap</div>
+          <div class="catalog-card-desc">
+            Seluruh aplikasi web, utilitas Android native Java, dan prototipe perangkat keras dikumpulkan
+            secara terstruktur di halaman katalog terpisah lengkap dengan status rilis dan tautan repository.
+          </div>
+        </div>
+        <a class="btn btn-primary" href="/catalog/">Buka Katalog →</a>
+      </div>
+    </section>
+
+    <!-- 04. LATAR BELAKANG -->
+    <section id="latar" class="reveal">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">04</span>
+          <h2>Latar Belakang</h2>
+        </div>
         <span>TIMELINE</span>
       </div>
       <div class="timeline">
@@ -662,10 +949,13 @@
       </div>
     </section>
 
-    <!-- STACK -->
-    <section id="stack" style="border-bottom:none; padding-bottom:24px;">
+    <!-- 05. STACK -->
+    <section id="stack" class="reveal">
       <div class="sec-head">
-        <h2>Teknologi &amp; Lingkungan</h2>
+        <div class="sec-title-group">
+          <span class="sec-num">05</span>
+          <h2>Teknologi &amp; Lingkungan</h2>
+        </div>
         <span>STACK</span>
       </div>
       <div class="stack-tags">
@@ -677,6 +967,32 @@
         <span class="stack-tag">Ubuntu Linux</span>
       </div>
     </section>
+
+    <!-- 06. KONTAK -->
+    <section id="kontak" class="reveal" style="border-bottom:none; padding-bottom:28px;">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">06</span>
+          <h2>Kontak &amp; Tautan</h2>
+        </div>
+        <span>LINKS</span>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-item" href="https://github.com/danangkusuma" target="_blank" rel="noopener noreferrer">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">github.com/danangkusuma</span>
+        </a>
+        <a class="contact-item" href="mailto:danangkusuma219@gmail.com">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">danangkusuma219@gmail.com</span>
+        </a>
+        <a class="contact-item" href="https://danangkusuma.my.id" target="_blank" rel="noopener noreferrer">
+          <span class="contact-label">FreeTools</span>
+          <span class="contact-value">danangkusuma.my.id</span>
+        </a>
+      </div>
+    </section>
+  
   </main>
 
   <footer>
@@ -703,14 +1019,53 @@
       themeToggle.setAttribute('title', dark ? 'Ubah ke mode terang' : 'Ubah ke mode gelap');
     }
 
-    themeToggle.addEventListener('click', () => {
-      const dark = root.getAttribute('data-theme') === 'dark';
-      root.classList.add('theme-anim');
-      void root.offsetWidth;
-      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    function applyThemeSwitch(nextDark) {
+      root.setAttribute('data-theme', nextDark ? 'dark' : 'light');
       syncThemeIcons();
-      clearTimeout(animTimer);
-      animTimer = setTimeout(() => root.classList.remove('theme-anim'), 360);
+    }
+
+    themeToggle.addEventListener('click', (e) => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      const nextDark = !isDark;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Fallback untuk browser tanpa View Transitions API atau reduced motion
+      if (!document.startViewTransition || reduceMotion) {
+        root.classList.add('theme-anim');
+        void root.offsetWidth;
+        applyThemeSwitch(nextDark);
+        clearTimeout(animTimer);
+        animTimer = setTimeout(() => root.classList.remove('theme-anim'), 360);
+        return;
+      }
+
+      const rect = themeToggle.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const transition = document.startViewTransition(() => {
+        applyThemeSwitch(nextDark);
+      });
+
+      transition.ready.then(() => {
+        root.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`
+            ]
+          },
+          {
+            duration: 480,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      });
     });
 
     // Interaksi tilt halus hanya pada objek CSS 3D di hero
@@ -727,6 +1082,80 @@
         cubeWrap.style.transform = 'rotateX(-24deg) rotateY(32deg)';
       });
     }
+
+        // Efek ketikan tenang pada nama utama (hero)
+    const typedNameEl = document.getElementById('typedName');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typedNameEl && !prefersReduced) {
+      const fullName = 'Danang Widi Kusuma';
+      let charIdx = fullName.length;
+      let isDeleting = false;
+
+      function tickName() {
+        if (isDeleting) {
+          charIdx--;
+          typedNameEl.textContent = fullName.slice(0, charIdx);
+        } else {
+          charIdx++;
+          typedNameEl.textContent = fullName.slice(0, charIdx);
+        }
+
+        let delay = isDeleting ? 70 : 130;
+
+        if (!isDeleting && charIdx === fullName.length) {
+          delay = 4000;
+          isDeleting = true;
+        } else if (isDeleting && charIdx === 0) {
+          isDeleting = false;
+          delay = 800;
+        }
+        setTimeout(tickName, delay);
+      }
+
+      setTimeout(() => {
+        isDeleting = true;
+        tickName();
+      }, 3600);
+    }
+
+
+
+    // Garis progres baca ringan di bagian atas
+    const progressEl = document.getElementById('scrollProgress');
+    if (progressEl) {
+      let ticking = false;
+      function updateProgress() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        progressEl.style.transform = `scaleX(${ratio})`;
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(updateProgress);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateProgress();
+    }
+
+    // Scroll reveal ringan untuk tiap section
+    const revealEls = document.querySelectorAll('.reveal');
+    if (revealEls.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
   </script>
 </body>
 </html>
