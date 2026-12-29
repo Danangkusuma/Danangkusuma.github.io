@@ -8,10 +8,54 @@
   <meta property="og:title" content="Danang Widi Kusuma — Engineering Lab" />
   <meta property="og:description" content="Mahasiswa Teknik Informatika (USM Semarang) yang membangun aplikasi web lokal, utilitas Android, dan prototipe ESP32-S3." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://danangkusuma.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' text-anchor='middle' fill='%23fafafa'%3EDK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dk-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+
+    // Scrollspy ringan untuk active link di navbar
+    const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"], .mobile-drawer a[href^="#"]'));
+    const observedSections = Array.from(document.querySelectorAll('main section[id]'))
+      .filter((sec) => sec.id !== 'awal');
+
+    if (navAnchors.length && observedSections.length && 'IntersectionObserver' in window) {
+      function setActiveNav(id) {
+        navAnchors.forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+
+      const spyIo = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((en) => en.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) {
+          setActiveNav(visible[0].target.id);
+        }
+      }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+
+      observedSections.forEach((sec) => spyIo.observe(sec));
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY < 160) {
+          navAnchors.forEach((a) => a.classList.remove('active'));
+        }
+      }, { passive: true });
+    }
+
+  </script>
   <style>
     :root {
       --bg: #fafafa;
@@ -593,8 +637,8 @@
     /* === ABOUT / TENTANG === */
     .about-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
       align-items: start;
     }
     .about-text {
@@ -606,31 +650,28 @@
       margin-top: 12px;
     }
     .spec-table {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      overflow: hidden;
+      border-top: 1px solid var(--border);
+      background: transparent;
     }
     .spec-row {
       display: grid;
-      grid-template-columns: 96px 1fr;
-      gap: 12px;
-      padding: 11px 14px;
+      grid-template-columns: 68px 1fr;
+      gap: 14px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
       font-size: 0.84rem;
-    }
-    .spec-row:last-child {
-      border-bottom: none;
+      align-items: baseline;
     }
     .spec-key {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
       color: var(--muted);
-      padding-top: 1px;
     }
     .spec-val {
       font-weight: 500;
       color: var(--text);
+      line-height: 1.45;
     }
 
     /* === FOKUS TEKNIS === */
@@ -1053,6 +1094,41 @@
       }
     }
 
+
+    /* === ACTIVE NAV LINK & CATALOG STATUS === */
+    .nav-links a.active {
+      color: var(--text);
+    }
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+    .mobile-drawer a.active {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+    .btn-status {
+      cursor: default;
+      opacity: 0.88;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border-color: var(--border);
+      pointer-events: none;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+    }
+    .status-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #d97706;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .status-pulse {
+      background: #fbbf24;
+    }
+
   </style>
 </head>
 <body>
@@ -1157,9 +1233,10 @@
             dengan latar belakang SMK Teknik Komputer dan Jaringan (TKJ).
           </p>
           <p>
-            Sehari-hari membangun aplikasi web statis tanpa framework berat, utilitas Android
-            berbasis Java native, serta bereksperimen dengan perangkat keras ESP32-S3 dan
-            lingkungan kerja Ubuntu Linux.
+            Sehari-hari membangun aplikasi web statis, utilitas Android Java native, serta
+            eksperimen perangkat keras ESP32-S3 di Ubuntu Linux. Sebagian besar proses penulisan
+            kode dan debugging dilakukan dengan bantuan AI, sementara perancangan fitur, integrasi,
+            dan pengujian tetap saya kerjakan serta validasi sendiri.
           </p>
         </div>
         <div class="spec-table">
@@ -1169,15 +1246,15 @@
           </div>
           <div class="spec-row">
             <span class="spec-key">STUDI</span>
-            <span class="spec-val">S1 Teknik Informatika (USM)</span>
+            <span class="spec-val">S1 TI · Universitas Semarang</span>
           </div>
           <div class="spec-row">
             <span class="spec-key">FOKUS</span>
-            <span class="spec-val">Web Lokal, Android, Embedded</span>
+            <span class="spec-val">Web, Android, ESP32-S3</span>
           </div>
           <div class="spec-row">
-            <span class="spec-key">SISTEM</span>
-            <span class="spec-val">Ubuntu Linux · Zsh</span>
+            <span class="spec-key">ALUR</span>
+            <span class="spec-val">AI-Assisted Dev · Ubuntu Zsh</span>
           </div>
         </div>
       </div>
@@ -1237,7 +1314,7 @@
             secara terstruktur di halaman katalog terpisah lengkap dengan status rilis dan tautan repository.
           </div>
         </div>
-        <a class="btn btn-primary" href="/catalog/">Buka Katalog →</a>
+        <span class="btn btn-status" aria-disabled="true"><span class="status-pulse" aria-hidden="true"></span>Dalam Proses</span>
       </div>
     </section>
 
@@ -1353,9 +1430,14 @@
     }
 
     function applyThemeSwitch(nextDark) {
-      root.setAttribute('data-theme', nextDark ? 'dark' : 'light');
+      const mode = nextDark ? 'dark' : 'light';
+      root.setAttribute('data-theme', mode);
+      try {
+        localStorage.setItem('dk-theme', mode);
+      } catch (e) {}
       syncThemeIcons();
     }
+    syncThemeIcons();
 
     themeToggle.addEventListener('click', (e) => {
       const isDark = root.getAttribute('data-theme') === 'dark';
